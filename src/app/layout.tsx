@@ -8,13 +8,7 @@ export const metadata: Metadata = {
   description: "Premium porcelain tiles, pavers, slabs, and quartz surfaces. Explore the Girgres collection.",
   keywords: "porcelain tiles, pavers, slabs, quartz, flooring, surfaces, Girgres",
   icons: {
-    icon: [
-      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon.ico', sizes: 'any' },
-    ],
     apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
-    shortcut: '/favicon.ico',
   },
 };
 
