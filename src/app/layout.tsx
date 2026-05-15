@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Girgres | Surfaces. Style. Elegance.",
   description: "Premium porcelain tiles, pavers, slabs, and quartz surfaces. Explore the Girgres collection.",
   keywords: "porcelain tiles, pavers, slabs, quartz, flooring, surfaces, Girgres",
+  metadataBase: new URL('https://girgres.com'),
+  openGraph: {
+    title: 'Girgres | Surfaces. Style. Elegance.',
+    description: 'Premium porcelain tiles, pavers, slabs, and quartz surfaces. Explore the Girgres collection.',
+    url: 'https://girgres.com',
+    siteName: 'Girgres',
+    locale: 'en_US',
+    type: 'website',
+  },
   icons: {
     apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
