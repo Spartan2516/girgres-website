@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Girgres — Product Catalog Website
 
-## Getting Started
+A responsive business website for Girgres, a surfaces company offering porcelain tiles, pavers, slabs and quartz. Built with Next.js and TypeScript to organize product collections and support customer inquiries.
 
-First, run the development server:
+**Website:** [girgres.com](https://girgres.com)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Multi-page product catalog with region-specific collections.
+- Reusable collection, navigation and layout components.
+- Filesystem-driven image galleries for product catalogs.
+- Contact form backed by a server-side API route and Resend email integration.
+- Search engine metadata, Open Graph tags, sitemap and robots configuration.
+- Responsive styling and motion effects.
+
+## Technical stack
+
+Next.js App Router · React · TypeScript · Tailwind CSS · Framer Motion · Resend
+
+## Architecture
+
+```text
+src/app/                  Pages, layouts, metadata and routes
+src/app/api/contact/      Server-side inquiry endpoint
+src/components/           Shared interface components
+src/lib/collections.ts    Product image discovery
+public/collections/       Catalog images
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The collection helper reads local image directories on the server. The contact form submits to a Next.js route, which sends an email through Resend. The API key is kept on the server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Requires Node.js 22 and npm.
 
-## Learn More
+```bash
+npm ci
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000. To test contact delivery, configure `RESEND_API_KEY` in an untracked `.env.local` file and use a verified sending domain. Do not commit credentials or send test inquiries to the live business without permission.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Some large video and catalog assets are intentionally excluded from Git and supplied separately for deployment. A fresh clone may not contain all production media.
 
-## Deploy on Vercel
+## Engineering notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This repository demonstrates a business-facing web application, reusable catalog components, routing, metadata and a server-side email integration. Further work includes input validation, email error handling, abuse prevention, accessibility testing and asset performance measurement.
